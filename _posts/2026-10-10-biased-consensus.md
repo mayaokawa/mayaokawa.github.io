@@ -2,7 +2,12 @@
 layout: post
 title: When Do Innocent LLM Agents Reach Unfair Decisions?
 date: 2026-10-10
-description: Debate can amplify a tiny bias into an unfair consensus, a phase transition the Ising model predicts. A walkthrough of our ICML 2026 paper.
+description: Debate can amplify a tiny bias into an unfair consensus, a phase transition the Ising model predicts.
+paper:
+  label: "A walkthrough of my ICML 2026 paper:"
+  title: Emergence of Biased Consensus in Multi-Agent LLM Debates
+  url: https://arxiv.org/abs/2608.02827
+  author: Maya Okawa
 thumbnail: assets/img/blog/biased-consensus/hero-conch.jpg
 related_posts: false
 ---

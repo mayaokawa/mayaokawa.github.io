@@ -6,6 +6,7 @@
 <title>Three knobs against a biased consensus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
 <style>
   body { margin: 0; background: #fff; }
   .ck {
@@ -18,7 +19,7 @@
   .ck-knobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 28px; margin-bottom: 16px; }
   @media (max-width: 700px) { .ck-knobs { grid-template-columns: 1fr; } }
   .ck-knob label { display: block; font-size: 17px; color: var(--muted); margin-bottom: 6px; }
-  .ck-knob label i { font-family: var(--serif); color: var(--ink); }
+  .ck-knob label i { font-family: KaTeX_Math, var(--serif); font-style: italic; color: var(--ink); }
   .ck-knob .row { display: flex; align-items: center; gap: 10px; }
   .ck-knob .val { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: right; }
   .ck-range { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 8px; border-radius: 999px; outline: none; margin: 0; cursor: pointer; background: var(--rule); }
@@ -27,7 +28,7 @@
   .ck-range:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--minus); }
 
   .ck-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 10px; }
-  .ck-frac { display: inline-flex; flex-direction: column; align-items: center; color: var(--accent); font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .ck-frac { display: inline-flex; flex-direction: column; align-items: center; color: var(--accent); font-family: KaTeX_Math, var(--serif); font-style: italic; font-size: 19px; line-height: 1.15; }
   .ck-frac .num { padding: 0 4px 1px; } .ck-frac .den { padding: 1px 4px 0; border-top: 1.5px solid var(--accent); }
   .ck-bar .eq { color: var(--accent); font-size: 20px; }
   .ck-bar b#ck-ratio { font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 2.6em; }
