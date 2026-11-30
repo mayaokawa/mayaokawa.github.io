@@ -1423,3 +1423,18 @@ figure.cover {
     color: #23212d !important;
   }
 }
+
+// Publication venue: the full name everywhere, the short bold name in the home page's selected list.
+.publications .venue-short {
+  display: none;
+}
+
+.selected-publications {
+  .venue-full {
+    display: none;
+  }
+
+  .venue-short {
+    display: inline;
+  }
+}
