@@ -6,6 +6,7 @@
 <title>Round after round</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
 <style>
   .fp { --ink:#10202c; --muted:#6a7985; --rule:#dfe7ed; --curve:#6a7985; --serif:"Fraunces",Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif;
         font-family:var(--sans); color:var(--ink); max-width:920px; margin:0 auto; font-size:17px; line-height:1.4; }
@@ -24,6 +25,8 @@
   .fp-ratio .eq { color:#2b5f86; font-size:20px; }
   .fp-ratio b { font-family:var(--serif); font-weight:500; font-size:24px; color:#2b5f86; font-variant-numeric:tabular-nums; }
   .fp-frac { display:inline-flex; flex-direction:column; align-items:center; color:#2b5f86; font-family:var(--serif); font-size:19px; line-height:1.15; vertical-align:middle; }
+  .fp .mi { font-family:KaTeX_Math, var(--serif); font-style:italic; }
+  .fp .mn { font-family:KaTeX_Main, var(--serif); font-style:normal; }
   .fp-frac .num { padding:0 4px 1px; } .fp-frac .den { padding:1px 4px 0; border-top:1.5px solid #2b5f86; }
   .fp svg { display:block; width:100%; height:auto; }
   .fp-note { font-size:19px; color:var(--muted); margin:10px 0 0; }
@@ -39,9 +42,9 @@
 <figure class="fp" id="fp" style="margin:0">
   <div class="fp-wrap">
     <div class="fp-left">
-      <div class="fp-ctl"><label for="fp-lam">conformity λ</label><div class="row"><input class="fp-range" id="fp-lam" type="range" min="0" max="2" step="0.01" value="1.5"><span class="val" id="fp-lam-v">1.50</span></div></div>
-      <div class="fp-ctl"><label for="fp-T">sampling temperature T</label><div class="row"><input class="fp-range" id="fp-T" type="range" min="0.3" max="2" step="0.01" value="0.35"><span class="val" id="fp-T-v">0.35</span></div></div>
-      <div class="fp-ratio"><span class="fp-frac"><span class="num"><i>λρN</i></span><span class="den"><i>T</i></span></span><span class="eq">=</span><b id="fp-ratio">4.29</b></div>
+      <div class="fp-ctl"><label for="fp-lam">conformity <i class="mi">λ</i></label><div class="row"><input class="fp-range" id="fp-lam" type="range" min="0" max="2" step="0.01" value="1.5"><span class="val" id="fp-lam-v">1.50</span></div></div>
+      <div class="fp-ctl"><label for="fp-T">sampling temperature <i class="mi">T</i></label><div class="row"><input class="fp-range" id="fp-T" type="range" min="0.3" max="2" step="0.01" value="0.35"><span class="val" id="fp-T-v">0.35</span></div></div>
+      <div class="fp-ratio"><span class="fp-frac"><span class="num"><i class="mi">λρN</i></span><span class="den"><i class="mi">T</i></span></span><span class="eq">=</span><b id="fp-ratio">4.29</b></div>
     </div>
     <svg id="fp-svg" viewBox="0 0 660 300" aria-label="Three debate rounds side by side. In each, the population average enters along the bottom, meets the tanh curve, and leaves along the left: m(t) to m(t+1) in round 1, m(t+1) to m(t+2) in round 2, m(t+2) to m(t+3) in round 3."></svg>
   </div>
@@ -70,7 +73,7 @@
       o += `<line x1="${L}" y1="${py(0)}" x2="${R}" y2="${py(0)}" style="stroke:var(--rule)"/><line x1="${px(0)}" y1="${T}" x2="${px(0)}" y2="${H - B}" style="stroke:var(--rule)"/>`;
       o += `<line x1="${L}" y1="${py(-1)}" x2="${R}" y2="${py(-1)}" stroke="#aab8c5"/><line x1="${px(-1)}" y1="${T}" x2="${px(-1)}" y2="${H - B}" stroke="#aab8c5"/>`;
       for (const v of [-1, 0, 1]) { o += `<text x="${px(v)}" y="${H - B + 16}" text-anchor="middle" font-family="Source Sans 3, system-ui, sans-serif" font-size="16" fill="#9aa8b4">${v > 0 ? '+1' : v}</text>`; o += `<text x="${px(-1) - 7}" y="${py(v) + 6}" text-anchor="end" font-family="Source Sans 3, system-ui, sans-serif" font-size="16" fill="#9aa8b4">${v > 0 ? '+1' : v}</text>`; }
-      const tl = j => j ? `m(t+${j})` : 'm(t)';   // each panel's output is the next panel's input
+      const tl = j => `<tspan class="mi">m</tspan><tspan class="mn">(</tspan><tspan class="mi">t</tspan><tspan class="mn">${j ? '+' + j : ''})</tspan>`;   // each panel's output is the next panel's input
       o += `<text x="${(L + R) / 2}" y="${H - B + 48}" text-anchor="middle" ${F}>in: ${tl(k)}</text>`;
       o += `<text x="${L - 14}" y="${T - 44}" ${F}>↑ out: ${tl(k + 1)}</text>`;
       o += `<line x1="${px(-1)}" y1="${py(-1)}" x2="${px(1)}" y2="${py(1)}" stroke="#b9c6d2" stroke-width="1.2" stroke-dasharray="5 4"/>`;
@@ -87,9 +90,11 @@
     }
     $('fp-svg').innerHTML = o;
     const last = ms[K];
+    const ratio = `<i class="mi">λρN</i><span class="mn">/</span><i class="mi">T</i><span class="mn"> = ${s.toFixed(2)}</span>`;
+    const num = v => `<span class="mn">${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}</span>`;
     $('fp-note').innerHTML = s < 1
-      ? `The average goes in along the bottom, comes out along the left, and becomes the next round's input. λρN/T = <b>${s.toFixed(2)}</b>, below 1: the rounds settle at a small value instead of running away. From <b>+${M0.toFixed(2)}</b> the population reaches <b>${last >= 0 ? '+' : '−'}${Math.abs(last).toFixed(2)}</b> after ${K} rounds; the small bias stays small.`
-      : `The average goes in along the bottom, comes out along the left, and becomes the next round's input. λρN/T = <b>${s.toFixed(2)}</b>, above 1: each round pushes the average further out. From <b>+${M0.toFixed(2)}</b> the population reaches <b>${last >= 0 ? '+' : '−'}${Math.abs(last).toFixed(2)}</b> after ${K} rounds; the bias only chose the direction.`;
+      ? `The average goes in along the bottom, comes out along the left, and becomes the next round's input. ${ratio}, below 1: the rounds settle at a small value instead of running away. From ${num(M0)} the population reaches ${num(last)} after ${K} rounds; the small bias stays small.`
+      : `The average goes in along the bottom, comes out along the left, and becomes the next round's input. ${ratio}, above 1: each round pushes the average further out. From ${num(M0)} the population reaches ${num(last)} after ${K} rounds; the bias only chose the direction.`;
   }
   $('fp-lam').addEventListener('input', draw); $('fp-T').addEventListener('input', draw); draw();
 })();

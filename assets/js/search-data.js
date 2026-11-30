@@ -34,7 +34,7 @@ ninja.data = [{
         
           title: "When Do Innocent LLM Agents Reach Unfair Decisions?",
         
-        description: "Debate can amplify a tiny bias into an unfair consensus, a phase transition the Ising model predicts. A walkthrough of our ICML 2026 paper.",
+        description: "Debate can amplify a tiny bias into an unfair consensus, a phase transition the Ising model predicts.",
         section: "Posts",
         handler: () => {
           
