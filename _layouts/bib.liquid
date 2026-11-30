@@ -188,16 +188,16 @@
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% capture periodical_short %}{% if venue_short != '' %}<strong>{{ venue_short }}</strong>{% if entryyear != '' %}, {% endif %}{% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% comment %} These venues always appear by their short name in bold; the others keep the full title outside the selected list {% endcomment %}
+    {% assign top_venues = 'NeurIPS,ICML,ICLR,KDD,Machine Learning' | split: ',' %}
+    {% if top_venues contains venue_short %}
+      {% assign periodical = periodical_short %}
+    {% endif %}
     {% comment %} Both forms are rendered; the selected list on the home page shows the short one (see _base.scss) {% endcomment %}
     <div class="periodical">
       <span class="venue-full">{{ periodical | strip }}</span>
-      <span class="venue-short">
-        {%- if venue_short != '' -%}
-          <strong>{{ venue_short }}</strong>
-          {%- if entryyear != '' %}, {% endif -%}
-        {%- endif -%}
-        {{ entrymonth }}{{ entryyear }}
-      </span>
+      <span class="venue-short">{{ periodical_short | strip }}</span>
     </div>
     <div class="periodical">
       {{ entry.note | strip }}
