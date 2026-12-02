@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-when-do-innocent-llm-agents-reach-unfair-decisions",
+        },{id: "post-how-llm-populations-evolve",
+        
+          title: "How LLM Populations Evolve",
+        
+        description: "LLMs, their variants and agents compete for deployment and use. The rules of that selection decide whether a population stays diverse, and how safe it ends up.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/llm-ecosystem/";
+          
+        },
+      },{id: "post-when-do-innocent-llm-agents-reach-unfair-decisions",
         
           title: "When Do Innocent LLM Agents Reach Unfair Decisions?",
         
