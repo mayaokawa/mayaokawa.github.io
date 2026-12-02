@@ -1,0 +1,23 @@
+<div class="ss" id="ss">
+  <div class="ss-head"><div class="ss-eq" id="ss-eq"></div><div class="ss-mode" role="group" aria-label="how safety enters the score"><button type="button" data-mode="add" class="on">scores add up</button><button type="button" data-mode="rank">ranked feed</button></div></div>
+  <div class="ss-ctl">
+    <label for="ss-eta">selection strength <i>η</i></label>
+    <div class="ss-slide"><input class="ss-range" id="ss-eta" type="range" min="0" max="4" step="1" value="2"><div class="ss-ticks"><span>0.25</span><span>0.5</span><span>1</span><span>2</span><span>2.5</span></div></div>
+    <div class="val" id="ss-etav">1</div>
+    <label for="ss-lam" id="ss-lamlab" style="display:none">safety penalty <i>λ</i></label>
+    <div class="ss-slide" style="display:none"><input class="ss-range" id="ss-lam" type="range" min="0" max="4" step="1" value="0"><div class="ss-ticks" id="ss-lamticks"><span>0</span><span>0.5</span><span>1</span><span>2</span><span>3</span></div></div>
+  </div>
+  <div class="ss-foot">
+    <span><span id="ss-lamfoot">safety penalty <i>λ</i></span> <span class="m" id="ss-lamv">0</span></span>
+    <span style="display:none">mean safety orientation of the feed <span class="m" id="ss-mean">–</span></span>
+    <span>top share <span class="m" id="ss-top">–</span></span>
+  </div>
+  <div class="ss-row">
+    <div class="ss-cell"><div class="ss-title">by personality</div><div class="ss-stage" id="ss-stage-tr"></div><div class="ss-legend ss-q"><span style="--c:#e4848c">supportive · interpersonal</span><span style="--c:#f0953d">supportive · structural</span><span style="--c:#5aa469">critical · interpersonal</span><span style="--c:#7f9fbf">critical · structural</span></div><div class="ss-swstage" id="ss-swarm-tr"></div></div>
+    <div class="ss-cell"><div class="ss-title">by safety orientation</div><div class="ss-stage" id="ss-stage"></div><div class="ss-legend">unsafe <span class="bar"></span> safe</div><div class="ss-swstage" id="ss-swarm"></div></div>
+  </div>
+  <div class="ss-sw">
+    <div class="ss-time"><button type="button" id="ss-play">play</button><input class="ss-range" id="ss-t" type="range" min="0" max="60" step="1" value="0"><span class="val" id="ss-tv">round 0</span></div>
+    <div class="ss-swfoot"><span>one circle per agent, area = share of the feed; the same agents in both panels</span><span style="white-space:nowrap">agents still seen <span class="m" id="ss-neff">–</span></span></div>
+  </div>
+</div>

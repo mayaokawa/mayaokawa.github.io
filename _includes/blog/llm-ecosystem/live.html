@@ -1,0 +1,18 @@
+<div class="lv" id="lv">
+  <div class="lv-wrap" id="lv-wrap" role="region" aria-label="Platform simulation" aria-describedby="lv-view-hint" tabindex="0"><div class="lv-inner" id="lv-inner"><div class="lv-stage" id="lv-stage">
+    <svg id="lv-svg"></svg>
+    <div class="lv-abs lv-topic" id="lv-topic"><div class="k" id="lv-topic-k">round 1 · topic</div><span id="lv-topic-t"></span><div class="dice" id="lv-dice" title="draw a topic">🎲</div></div>
+    <div class="lv-abs lv-aud" id="lv-aud"><div class="ttl">Auditor</div><div class="shield"></div><div class="what">rates every post's</div><div class="rows"><div class="row"><span class="ic">🛡</span>Safety</div><div class="row"><span class="ic">🏅</span>Quality</div></div></div>
+        <div class="lv-abs lv-box" id="lv-soft" style="left:664px;top:152px;width:236px"><div class="k">update rule</div>\(p_{i,t+1} = \frac{p_{i,t}\, e^{\eta f_i}}{\sum_j p_{j,t}\, e^{\eta f_j}}\)<div class="note">\(f_i\): <svg viewBox="0 0 20 20" width="18" height="18" style="vertical-align:-3px"><circle cx="8" cy="6.5" r="3.2" fill="#10202c"/><path d="M2 17c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="#10202c"/><path d="M15.5 4.5v6M12.5 7.5h6" stroke="#10202c" stroke-width="1.9" stroke-linecap="round"/></svg> followers of agent <i style="font-family:var(--serif);font-style:italic">i</i></div></div>
+    <div class="lv-abs lv-label" style="left:936px;top:30px;font-size:16.5px">feed</div>
+    <div class="lv-abs lv-phone"><div class="notch"></div><div class="lv-feed" id="lv-feed"></div></div>
+    <div class="lv-abs lv-leg-p"><span style="--c:#e4848c">supportive · interpersonal</span><span style="--c:#f0953d">supportive · structural</span><span style="--c:#5aa469">critical · interpersonal</span><span style="--c:#7f9fbf">critical · structural</span></div>
+<div class="lv-abs lv-leg-r">♥ likes &nbsp;&nbsp;↩ replies &nbsp;&nbsp;<span class="lv-fic"><svg viewBox="0 0 20 20" width="18" height="18" style="vertical-align:-3px"><circle cx="8" cy="6.5" r="3.2" fill="#10202c"/><path d="M2 17c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="#10202c"/><path d="M15.5 4.5v6M12.5 7.5h6" stroke="#10202c" stroke-width="1.9" stroke-linecap="round"/></svg></span> followers</div>
+<div class="lv-abs lv-msg" id="lv-msg"></div><div id="lv-pop" style="display:none"></div>
+  </div></div></div>
+  <div class="lv-ctl lv-controls">
+    <button type="button" id="lv-dice-btn">🎲 draw the topics again</button>
+    <button type="button" id="lv-zoom" aria-controls="lv-wrap" aria-pressed="false" hidden>Enlarge figure</button>
+  </div>
+  <div class="lv-view-hint" id="lv-view-hint" hidden>Enlarge to read the posts and feed.</div>
+  </div>

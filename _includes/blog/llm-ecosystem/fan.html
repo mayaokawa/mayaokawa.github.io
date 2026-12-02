@@ -1,0 +1,22 @@
+<div class="tr" id="tr">
+  <div class="tr-ctl">
+    <label for="tr-eta">selection strength <i>η</i></label>
+    <div class="tr-slide"><input class="tr-range" id="tr-eta" type="range" min="0" max="4" step="0.01" value="1.17" aria-label="selection strength"><div class="tr-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+    <div class="val" id="tr-etav">1.17</div>
+    <div class="tr-btns"><button type="button" id="tr-run">Pause</button><button type="button" id="tr-again">Replay</button></div>
+    <label for="tr-rho">routing by task <i>ρ</i></label>
+    <div class="tr-slide"><input class="tr-range" id="tr-rho" type="range" min="0" max="3" step="0.05" value="0" aria-label="routing strength"><div class="tr-ticks"><span>0</span><span>1</span><span>2</span><span>3</span></div></div>
+    <div class="val" id="tr-rhov">0.00</div>
+    <div></div>
+    <label for="tr-beta">diversity support <i>β</i></label>
+    <div class="tr-slide"><input class="tr-range" id="tr-beta" type="range" min="0" max="1" step="0.01" value="0" aria-label="diversity support"><div class="tr-ticks"><span>0</span><span>0.5</span><span>1</span></div></div>
+    <div class="val" id="tr-betav">0.00</div>
+    <div></div>
+  </div>
+  <div class="tr-foot">
+    <span>top share <span class="m" id="tr-top">–</span></span>
+    <span>effective number of lineages <span class="m" id="tr-neff">–</span></span>
+    <span>leader <b id="tr-lead">–</b></span>
+  </div>
+  <div class="tr-stage" id="tr-stage"></div>
+</div>
