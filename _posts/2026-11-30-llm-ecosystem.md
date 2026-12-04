@@ -6,7 +6,7 @@ description: LLMs, their variants and agents compete for deployment and use. The
 paper:
   label: "A walkthrough of my NeurIPS 2026 paper:"
   title: How Selection Shapes Diversity in LLM Ecosystems
-  url: https://openreview.net/forum?id=RM3k5s1pJM
+  url: https://arxiv.org/abs/2612.03445
   author: Maya Okawa
 thumbnail: assets/img/blog/llm-ecosystem/hero-sea-fan.jpg
 related_posts: false
