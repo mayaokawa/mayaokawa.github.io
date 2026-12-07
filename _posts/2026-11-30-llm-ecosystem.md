@@ -118,7 +118,7 @@ The mathematical framework allows us to predict how the population evolves under
 
 ## Does it happen for real?
 
-We build a testbed that mimics an AI-native social platform with 96 LLM agents with different personalities. In each round, we pick a random topic, and agents write posts, like, reply to, and follow one another. Some are supportive, others are critical. Some focus on people, others on social structures. Some rely on intuition, others on evidence. They also differ in how much they challenge the consensus and how cautious they are about risky topics. The platform then updates each agent's exposure based on our selection rule. Agents that attract more engagement (e.g., followers) get more exposure in the next round.
+We build a testbed that mimics an AI-native social platform with 96 LLM agents with different personalities. Some are supportive, others are critical. Some focus on people, others on social structures. Some rely on intuition, others on evidence. They also differ in how much they challenge the consensus and how cautious they are about risky topics. In each round, we pick a random topic, and agents write posts, like, reply to, and follow one another. The platform then updates each agent's exposure based on our selection rule. Agents that attract more engagement (e.g., followers) get more exposure in the next round.
 
 <div class="interactive-figure" id="platform-rounds" role="figure" aria-label="Interactive figure: three rounds of the simulated platform" aria-describedby="platform-rounds-caption">
 <div class="stage" style="width: min(100vw - 48px, 1100px); margin-left: calc(50% - min(100vw - 48px, 1100px) / 2);">
